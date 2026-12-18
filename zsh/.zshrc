@@ -62,6 +62,12 @@ export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
+# 이 맥에만 있는 값(접속할 곳 등)은 ~/.zshrc.local 에 둔다. git 에 안 올라간다
+[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
+
+# 원격 맥 접속 alias (st · sts) - ~/.zshrc 가 symlink 여도 dotfiles/zsh 를 찾는다
+source "${${(%):-%x}:A:h}/remote.zsh"
+
 # Antigravity
 export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
 
